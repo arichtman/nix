@@ -19,6 +19,7 @@ preferIpv6: true
 # No tunneling
 routingMode: native
 nativeRoutingCIDRFromClusterPool: true
+# ipv6NativeRoutingCIDR: "fd2f:f92f:f268::/64"
 
 ipam:
   operator:
@@ -57,6 +58,7 @@ cgroup:
 
 # TODO: Trial
 # loadBalancer:
+#   acceleration: "native" # "best-effort"
 #   Consistent balancing at the cost of memory
 #   algorithm: maglev
 #   hashSeed: tfg0MCAroAlqlfd # head -c12 /dev/urandom | base64 -w0
@@ -120,8 +122,8 @@ operator:
 #     enabled: true
 #     rollOutPods: true
 
-# debug:
-#   enabled: true
+debug:
+  enabled: true
 
 # Ensure we have no hangovers when re-rolling the install
 cleanState: true

@@ -18,6 +18,7 @@ function full_reset () {
   k delete ns cilium-test-1 cilium-test-ccnp1 cilium-test-ccnp2 -i=false
   : Delete any of our own testing
   kubectl delete ns lb-test -i=false
+  k delete -f bgp.yaml -i=false
   helm -n kube-system uninstall cilium ;
   kubectl -n default delete svc kubernetes -i=false
   delete_all_nodes ;
@@ -26,8 +27,11 @@ function full_reset () {
   : This hangs indefinitely unless we delete services referencing it, which requires intervention to Helm reinstall
   : k delete servicecidr kubernetes -i=false
   systemctl_all_nodes "${1:-restart k8s-kubelet}" ;
-  echo "sleeping 3 minutes for restart"
-  sleep 180 ;
+  if [[ -z ${1} ]] ; then
+    : "variable has contents - we're probably doing a full reboot" ;
+    echo "sleeping 3 minutes for restart" ;
+    sleep 180 ;
+  fi
   kubectl apply --server-side -f https://github.com/kubernetes-sigs/gateway-api/releases/download/v1.6.1/standard-install.yaml
   label_nodes ;
   helm_install ;
