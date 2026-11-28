@@ -101,6 +101,9 @@ Features:
 
 Todo:
 
+- Harden all NixOS service configs [blog](https://lantian.pub/en/article/modify-computer/hardening-nixos-after-i-got-hacked.lantian/)
+  [hardening file](https://github.com/xddxdd/nixos-config/blob/45fb72dfd817a5ced117f1a7f064a60949ccf257/nixos/minimal-modules/harden.nix)
+  [enforcement](https://github.com/xddxdd/nixos-config/blob/45fb72dfd817a5ced117f1a7f064a60949ccf257/nixos/minimal-policies/ensure-service-harden.nix)
 - Advanced monitoring (Mimir, Tempo, Loki, Trickster, Victoria Metrics, etc)
 - Add rules for k8s apiserver, maybe [mixins](https://github.com/kubernetes-monitoring/kubernetes-mixin/)
 - Configure what can be for Otel
