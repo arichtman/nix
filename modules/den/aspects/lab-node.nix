@@ -13,7 +13,7 @@
       den.aspects.monitoring.systemExporters
       den.aspects.networking
     ];
-    nixos = {
+    nixos = {host, ...}: {
       # Enable our lil faves
       nix.settings.experimental-features = ["nix-command" "flakes"];
       system.autoUpgrade.flake = "github:arichtman/nix";
@@ -43,6 +43,13 @@
       boot = {
         tmp.cleanOnBoot = true;
       };
+      # TODO: Remove these once back home
+      # Note: Wireguard tunnel shouldn't need to be allowed but just in case...
+      networking.firewall.extraInputRules = ''
+        ip saddr { ${host.net.ip4.remoteCIDR} } accept comment "Allow v4 from remote site"
+        ip6 saddr { ${host.net.ip6.remoteCIDR} } accept comment "Allow v6 from remote site"
+        ip6 saddr { ${host.net.ip6.tunnelCIDR} } accept comment "Allow v6 from Wireguard tunnel"
+      '';
     };
   };
 }

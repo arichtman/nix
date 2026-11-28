@@ -58,6 +58,7 @@
       ip4 = {
         routerCIDR = "10.128.0.1/32";
         subnetCIDR = "10.128.0.0/24";
+        remoteCIDR = "10.128.1.0/24";
       };
       ip6 = rec {
         routerEUI64 = "aab8:e0ff:fe00:91ef";
@@ -65,6 +66,8 @@
         # TODO: Use
         ulaPrefix = "fd2f:f92f:f268";
         ulaCIDR = "${ulaPrefix}::/64";
+        tunnelCIDR = "fd60:f161:ae68::/48";
+        remoteCIDR = "fd94:d596:9a19::/48";
         # TODO: Switch to ULA LAN prefix
         prefix = "2403:581e:ab78";
         subnetCIDR = "${prefix}::/64";
