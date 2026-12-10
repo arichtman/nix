@@ -1,6 +1,6 @@
 # defines all hosts + users + homes.
 # then config their aspects in as many files you want
-{
+{den, ...}: {
   # define an standalone home-manager for ublueOS machines
   den.homes = rec {
     x86_64-linux = {
@@ -17,12 +17,17 @@
     };
   };
 
-  den.hosts.aarch64-darwin.AU-AM-1820.users.arichtman = {
-    # This shouldn't be necessary but here we are
-    classes = ["homeManager"];
-    userSettings = {
-      git.email = "Ariel.Richtman@SilverRailTech.com";
-      homeManager.stateVersion = "22.11";
+  den.hosts.aarch64-darwin.AU-AM-1820 = {
+    includes = [
+      den.aspects.darwin
+    ];
+    users.arichtman = {
+      # This shouldn't be necessary but here we are
+      classes = ["homeManager"];
+      userSettings = {
+        git.email = "Ariel.Richtman@SilverRailTech.com";
+        homeManager.stateVersion = "22.11";
+      };
     };
   };
 }

@@ -30,7 +30,6 @@
 
   den.aspects.arichtman.provides.AU-AM-1820 = {
     includes = [
-      den.aspects.darwin
       den.aspects.home.work
     ];
   };
