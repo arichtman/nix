@@ -77,7 +77,7 @@
                 "yarn"
               ];
               hash = "12gswbdnlsx1gzqxns6s6nzsc0kkvnprr44abc1v8l6in8rjyj57";
-              filterFunction = x: x != "Cargo.lock";
+              filterFunction = x: (x != "Cargo.lock") && !(lib.strings.hasSuffix ".tfvars" x);
             })
             ++ [".helix/" ".env"];
           attributes = import ./_attributes.nix;

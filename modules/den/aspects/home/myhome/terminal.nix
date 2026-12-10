@@ -137,7 +137,6 @@
           # This is annoying, ideally I'd set them all in .terraformrc but some options don't seem to be available
           TF_CLI_ARGS_plan = "-compact-warnings";
           TF_CLI_ARGS_apply = "-compact-warnings";
-          TF_PLUGIN_CACHE_DIR = "$HOME/.terraform.d/plugin-cache";
           TF_CLI_CONFIG_FILE = "$HOME/.config/terraform/.terraformrc";
         };
       };
