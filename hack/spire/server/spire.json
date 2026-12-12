@@ -1,0 +1,56 @@
+{
+  "plugins": {
+    "CredentialComposer": [
+      {
+        "uniqueid": {}
+      }
+    ],
+    "DataStore": [
+      {
+        "sql": {
+          "plugin_data": {
+            "connection_string": "./.data/datastore.sqlite3",
+            "database_type": "sqlite3"
+          }
+        }
+      }
+    ],
+    "KeyManager": [
+      {
+        "disk": {
+          "plugin_data": {
+            "keys_path": "/opt/spire/data/server/keys.json"
+          }
+        }
+      }
+    ]
+  },
+  "server": {
+    "admin_ids": [
+      "spiffe://systems.richtman.au/admin"
+    ],
+    "bind_address": "[::1]",
+    "ca_subject": [
+      {
+        "common_name": "Spire",
+        "country": [
+          "AU"
+        ],
+        "organization": [
+          "Richtman"
+        ]
+      }
+    ],
+    "data_dir": "./.data",
+    "default_x509_svid_ttl": "5m",
+    "jwt_issuer": "spire.services.richtman.au",
+    "log_file": "/tmp/spire-server.log",
+    "log_level": "DEBUG",
+    "trust_domain": "systems.richtman.au"
+  },
+  "telemetry": {
+    "Prometheus": {
+      "port": 9090
+    }
+  }
+}

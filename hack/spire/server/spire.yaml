@@ -1,0 +1,10 @@
+global:
+  spire:
+    clusterName: fake-cluster
+    trustDomain: mydomain
+    caSubject:
+      country: AU
+      organization: richtman
+      commonName: my-common-name
+    recommendations:
+      enabled: true

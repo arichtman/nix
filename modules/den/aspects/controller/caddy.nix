@@ -6,7 +6,6 @@
   }: {
     nixos = {
       services = {
-        # Required to enable IPv6 for nix-serve the binary cache
         caddy = {
           enable = true;
           email = "ariel@richtman.au";

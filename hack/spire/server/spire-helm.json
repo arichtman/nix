@@ -1,0 +1,99 @@
+{
+  "health_checks": {
+    "bind_address": "0.0.0.0",
+    "bind_port": "8080",
+    "listener_enabled": true,
+    "live_path": "/live",
+    "ready_path": "/ready"
+  },
+  "plugins": {
+    "DataStore": [
+      {
+        "sql": {
+          "plugin_data": {
+            "connection_string": "/run/spire/data/datastore.sqlite3",
+            "database_type": "sqlite3",
+            "disable_migration": false,
+            "max_idle_conns": 2,
+            "max_open_conns": 100
+          }
+        }
+      }
+    ],
+    "KeyManager": [
+      {
+        "disk": {
+          "plugin_data": {
+            "keys_path": "/run/spire/data/keys.json"
+          }
+        }
+      }
+    ],
+    "NodeAttestor": [
+      {
+        "k8s_psat": {
+          "plugin_data": {
+            "clusters": [
+              {
+                "fake-cluster": {
+                  "allowed_node_label_keys": [],
+                  "allowed_pod_label_keys": [],
+                  "audience": [
+                    "spire-server"
+                  ],
+                  "service_account_allow_list": [
+                    "spire-system:foo-agent"
+                  ]
+                }
+              }
+            ]
+          }
+        }
+      }
+    ],
+    "Notifier": [
+      {
+        "k8sbundle": {
+          "plugin_data": {
+            "config_map": "spire-bundle",
+            "namespace": "spire-system"
+          }
+        }
+      }
+    ]
+  },
+  "server": {
+    "audit_log_enabled": false,
+    "bind_address": "0.0.0.0",
+    "bind_port": "8081",
+    "ca_key_type": "rsa-2048",
+    "ca_subject": [
+      {
+        "common_name": "my-common-name",
+        "country": [
+          "AU"
+        ],
+        "organization": [
+          "richtman"
+        ]
+      }
+    ],
+    "ca_ttl": "24h",
+    "data_dir": "/run/spire/data",
+    "default_jwt_svid_ttl": "1h",
+    "default_x509_svid_ttl": "4h",
+    "jwt_issuer": "https://oidc-discovery.mydomain",
+    "log_level": "info",
+    "trust_domain": "mydomain"
+  },
+  "telemetry": [
+    {
+      "Prometheus": [
+        {
+          "host": "0.0.0.0",
+          "port": 9988
+        }
+      ]
+    }
+  ]
+}

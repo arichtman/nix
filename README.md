@@ -227,7 +227,30 @@ Pre-requisites:
 
 - NixOS flashed to USB
 
-#### HP EliteDesk 800 G3 Micro/Mini.
+#### HPE Proliant Gen 10
+
+1. Use `F2` or `Del` to enter BIOS (boot menu is `F11`)
+   - Advanced:
+     - Enable Preboot Wake-on-LAN for both NICs
+     - CPU config -> STAPM boost: enabled
+     - TODO: Disable IPv4 PXE
+   - Chipset:
+     - South Bridge -> Restore on Power Loss: Power on
+   - Security:
+     - TODO: Enable secure boot
+   - Boot:
+     - Set boot order to local first, the fallback IPv6 both NIC, then IPv4 both NIC
+1. Edit `/etc/nixos/configuration.nix`
+   - `security.sudo.wheelNeedsPassword = false;`
+   - `services.openssh.enable = true;` (this may exist just commented)
+1. Set up remote SSH trust
+   - `mkdir .ssh`
+   - `curl https://github.com/arichtman.keys > ~/.ssh/authorized_keys`
+   - `curl https://gitlab.com/arichtman.keys | tail -1 >> ~/.ssh/authorized_keys`
+   - `chmod 600 ~/.ssh/authorized_keys`
+1. Finally rebuild the system.
+
+#### HP EliteDesk 800 G3 Micro/Mini
 
 1. Mash F10/Esc to hit the bios (this was a thowback and a pain to do).
    Or just use `systemctl reboot --firmware-setup` ~ Future Ariel.
