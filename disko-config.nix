@@ -122,8 +122,23 @@
               mountpoint = "/var/lib";
             };
           };
+          swap = {
+            size = "5%";
+            content = {
+              type = "swap";
+              discardPolicy = "both";
+            };
+          };
+          zcache = {
+            size = "5%";
+            content = {
+              type = "filesystem";
+              format = "ext4";
+              mountpoint = "/var/lib";
+            };
+          };
           root = {
-            size = "25%";
+            size = "15%";
             content = {
               type = "filesystem";
               format = "ext4";
@@ -133,9 +148,20 @@
         };
       };
     };
+    # Ref: https://github.com/nix-community/disko/blob/master/lib/types/zpool.nix
+    # Ref: https://github.com/nix-community/disko/blob/master/example/zfs-with-vdevs.nix
     zpool = {
       storage = {
         type = "zpool";
+        mode = {
+          topology = {
+            type = "topology";
+            vdev = [
+              {members = ["data1" "data2" "data3"];}
+            ];
+            cache = ["cache"];
+          };
+        };
         rootFsOptions = {
           # Ref: https://blog.tiserbox.com/posts/2024-02-09-zfs-on-nix-os.html
           ashift = 12;
