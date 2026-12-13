@@ -13,6 +13,7 @@
   security.sudo.wheelNeedsPassword = false;
   services.displayManager.autoLogin.enable = true;
   services.displayManager.autoLogin.user = "nixos";
+  nix.settings.extra-experimental-features = ["nix-command" "flakes"];
   # Use the systemd-boot EFI boot loader.
   boot.loader.systemd-boot.enable = true;
   boot.loader.efi.canTouchEfiVariables = true;
