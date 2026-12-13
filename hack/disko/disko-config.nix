@@ -75,24 +75,24 @@
           # pool = "storage";
         };
       };
-      data3 = {
-        type = "disk";
-        device = "/dev/disk/by-id/ata-ST1000DM010-2EP102_Z9ANMWVY";
-        content = {
-          type = "gpt";
-          partitions = {
-            zfs = {
-              size = "100%";
-              content = {
-                type = "zfs";
-                pool = "storage";
-              };
-            };
-          };
-          # type = "zfs";
-          # pool = "storage";
-        };
-      };
+      # data3 = {
+      #   type = "disk";
+      #   device = "/dev/disk/by-id/ata-ST1000DM010-2EP102_Z9ANMWVY";
+      #   content = {
+      #     type = "gpt";
+      #     partitions = {
+      #       zfs = {
+      #         size = "100%";
+      #         content = {
+      #           type = "zfs";
+      #           pool = "storage";
+      #         };
+      #       };
+      #     };
+      #     # type = "zfs";
+      #     # pool = "storage";
+      #   };
+      # };
     };
     lvm_vg = {
       main = {
@@ -163,11 +163,15 @@
           topology = {
             type = "topology";
             vdev = [
-              {members = ["data1" "data2"
-                #"data3"
-                ];}
+              {
+                members = [
+                  "data1"
+                  "data2"
+                  #"data3"
+                ];
+              }
             ];
-            # TODO: 
+            # TODO: figure out wiring in LVM rather than a disk
             # cache = ["cache"];
           };
         };
