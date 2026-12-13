@@ -163,15 +163,11 @@
           topology = {
             type = "topology";
             vdev = [
-              {
-                members = [
-                  "data1"
-                  "data2"
-                  #"data3"
-                ];
-              }
+              {members = ["data1" "data2"
+                #"data3"
+                ];}
             ];
-            # TODO:
+            # TODO: 
             # cache = ["cache"];
           };
         };
