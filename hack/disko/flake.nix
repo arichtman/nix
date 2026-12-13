@@ -3,11 +3,7 @@
   inputs.disko.url = "github:nix-community/disko/latest";
   inputs.disko.inputs.nixpkgs.follows = "nixpkgs";
 
-  outputs = {
-    self,
-    disko,
-    nixpkgs,
-  }: {
+  outputs = { self, disko, nixpkgs }: {
     nixosConfigurations.mymachine = nixpkgs.legacyPackages.x86_64-linux.nixos [
       ./configuration.nix
       ./disko-configuration.nix
