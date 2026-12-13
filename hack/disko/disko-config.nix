@@ -41,7 +41,7 @@
       };
       data1 = {
         type = "disk";
-        device = "/dev/disk/by-diskseq/1";
+        device = "/dev/disk/by-id/ata-ST1000DM010-2EP102_Z9ADPAK0";
         content = {
           type = "gpt";
           partitions = {
@@ -59,12 +59,12 @@
       };
       data2 = {
         type = "disk";
-        device = "/dev/disk/by-diskseq/2";
+        device = "/dev/disk/by-id/ata-ST1000DM010-2EP102_Z9ALW800";
         content = {
           type = "gpt";
           partitions = {
             zfs = {
-              size = "200%";
+              size = "100%";
               content = {
                 type = "zfs";
                 pool = "storage";
@@ -77,12 +77,12 @@
       };
       data3 = {
         type = "disk";
-        device = "/dev/disk/by-diskseq/3";
+        device = "/dev/disk/by-id/ata-ST1000DM010-2EP102_Z9ANMWVY";
         content = {
           type = "gpt";
           partitions = {
             zfs = {
-              size = "300%";
+              size = "100%";
               content = {
                 type = "zfs";
                 pool = "storage";
@@ -123,18 +123,24 @@
             };
           };
           swap = {
-            size = "5%";
+            size = "10%";
             content = {
               type = "swap";
               discardPolicy = "both";
             };
           };
           zcache = {
+            size = "10%";
+            content = {
+              type = "filesystem";
+              format = "zfs";
+            };
+          };
+          zlog = {
             size = "5%";
             content = {
               type = "filesystem";
-              format = "ext4";
-              mountpoint = "/var/lib";
+              format = "zfs";
             };
           };
           root = {
@@ -157,16 +163,21 @@
           topology = {
             type = "topology";
             vdev = [
-              {members = ["data1" "data2" "data3"];}
+              {
+                members = [
+                  "data1"
+                  "data2"
+                  #"data3"
+                ];
+              }
             ];
-            cache = ["cache"];
+            # TODO:
+            # cache = ["cache"];
           };
         };
         rootFsOptions = {
           # Ref: https://blog.tiserbox.com/posts/2024-02-09-zfs-on-nix-os.html
-          ashift = 12;
           atime = "off";
-          autotrim = "on";
           canmount = "off";
           compression = "lz4";
           dnodesize = "auto";
@@ -176,7 +187,12 @@
         datasets = {
           all = {
             type = "zfs_fs";
-            options.mountpoint = "none";
+            options = {
+              ashift = "12";
+              # TODO: Invalid option?
+              # autotrim = "on";
+              mountpoint = "none";
+            };
           };
         };
       };
