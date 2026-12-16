@@ -112,6 +112,7 @@
             jujutsu
             # TODO: use mamediff as a package actually not calling directly
             (callPackage ../../packages/mamediff/_package.nix {})
+            mergiraf
             # langs
             rustup
             # Ref: https://terminaltrove.com
@@ -205,12 +206,11 @@
         htop.enable = true;
         jq.enable = true;
         less.enable = true;
-        # TODO: reenable when using our local package
-        # mergiraf = {
-        #   enable = true;
-        #   enableGitIntegration = true;
-        #   enableJujutsuIntegration = true;
-        # };
+        mergiraf = {
+          enable = true;
+          enableGitIntegration = true;
+          enableJujutsuIntegration = true;
+        };
         readline.enable = true;
         readline.extraConfig = "set enable-bracketed-paste off";
         ripgrep = {
