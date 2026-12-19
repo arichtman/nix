@@ -45,22 +45,29 @@
             };
           };
         };
-        restic.backups.forgejo = {
+        restic.backups.forgejo = let
+          backupPath = "/var/lib/forgejo/dump";
+        in {
           initialize = true;
           user = "forgejo";
-          command = [
+          backupPrepareCommand = lib.concatStringsSep " " [
             (lib.getExe config.services.forgejo.package)
             "dump"
-            "--config"
-            "${config.services.forgejo.customDir}/conf/app.ini"
-            "--file"
-            "-"
+            (lib.cli.toCommandLineShellGNU {} {
+              config = "${config.services.forgejo.customDir}/conf/app.ini";
+              type = "tar.gz";
+              file = "${backupPath}/backup.tar.gz";
+            })
+          ];
+          backupCleanupCommand = "rm -fr ${backupPath}";
+          paths = [
+            backupPath
+            config.services.forgejo.database.path
           ];
           environmentFile = "/var/lib/restic/s3-servers-australia";
           extraBackupArgs = [
             "--tag forgejo"
             "--tag subsoil"
-            "--stdin-filename ${config.services.forgejo.stateDir}/data/forgejo.db"
           ];
           timerConfig = {
             OnCalendar = "15:00";
