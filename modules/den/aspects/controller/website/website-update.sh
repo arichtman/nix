@@ -1,6 +1,9 @@
 #!/usr/bin/env bash
+# Requirements
+# git clone via HTTPS (or other public/unauthenticated method)
+# Ensure caddy user owns the directory and files
 
-# Required for Nix v3 CLI use
+# Required for Nix v3 CLI use, covers cases where Nix CLI config is not active
 export NIX_CONFIG="experimental-features = nix-command flakes"
 cd /var/lib/caddy/www.richtman.au
 echo "In $(pwd)"
