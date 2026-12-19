@@ -4,6 +4,7 @@
       host,
       pkgs,
       lib,
+      config,
       ...
     }: let
       # Going to be string-interpolated anyways so no benefit for int
@@ -66,13 +67,20 @@
             ];
           }
         ];
-        restic.backups.kanidm = {
+        restic.backups.kanidm = let
+          backupFile = "/var/lib/kanidm/backup.gz";
+        in {
           initialize = true;
           user = "kanidm";
-          backupPrepareCommand = "${services.kanidm.package}/bin/kanidmd database backup /var/lib/kanidm/backups/kanidm.backup.json";
-          backupCleanupCommand = "rm -fr /var/lib/kanidm/backups/kanidm.backup.json";
+          backupPrepareCommand = "${services.kanidm.package}/bin/kanidmd database backup ${backupFile}";
+          backupCleanupCommand = "rm -fr ${backupFile}";
+          # Pull config file location from systemd unit definition, then extract the backup, should yield JSON
+          # kanidmd database restore -c $CONFIG_FILE $BACKUP_JSON
           paths = [
-            "/var/lib/kanidm/backups/kanidm.backup.json"
+            backupFile
+            # DB file backup isn't strictly necessary but this is a pretty critical service and it's small
+            # If the db file restore works no need to import the JSON
+            config.services.kanidm.server.settings.db_path
           ];
           environmentFile = "/var/lib/restic/s3-servers-australia";
           extraBackupArgs = [
