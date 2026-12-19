@@ -34,11 +34,13 @@
         kernelModules = ["kvm-intel"];
       };
 
-      fileSystems."/boot" = {
+      # mkDefault allows Disko override for fat controller
+      # TODO: Switch to Disko for all nodes
+      fileSystems."/boot" = lib.mkDefault {
         device = "/dev/disk/by-uuid/${cfg.bootUuid}";
         fsType = "vfat";
       };
-      fileSystems."/" = {
+      fileSystems."/" = lib.mkDefault {
         device = "/dev/disk/by-uuid/${cfg.rootUuid}";
         fsType = "ext4";
       };
