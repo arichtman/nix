@@ -93,6 +93,7 @@
             };
           };
         };
+        # TODO: Add restic db backup, maybe secret too
         grafana = {
           enable = true;
           settings = {
@@ -102,6 +103,7 @@
             };
             security = {
               secret_key = "$__file{/var/lib/grafana/secrets/secret_key}";
+              # openssl rand -hex 32 > secret_key
             };
           };
           provision = {
