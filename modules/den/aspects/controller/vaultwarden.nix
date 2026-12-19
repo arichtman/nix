@@ -33,6 +33,7 @@
               SSO_AUTHORITY = "${config.services.kanidm.server.settings.origin}/oauth2/openid/vaultwarden";
               SSO_CLIENT_ID = "vaultwarden";
               SSO_CLIENT_SECRET_FILE = "${secretsDir}/oidc_client_secret";
+              # Run `vaultwarden hash`
               ADMIN_TOKEN_FILE = "${secretsDir}/admin_token_hash";
               DNS_PREFER_IPV6 = true;
               ROCKET_ADDRESS = "::";
