@@ -29,16 +29,11 @@
           SystemMaxUse = "100M";
           MaxFileSec = "7day";
         };
+        # Resolves issues with node exporter for Prometheus
+        # TODO: Remove when fixed
         # Ref: https://github.com/NixOS/nixpkgs/issues/408800
         # Ref: https://discourse.nixos.org/t/systemd-exporter-couldnt-get-dbus-connection-read-unix-run-dbus-system-bus-socket-recvmsg-connection-reset-by-peer/64367/4
         dbus.implementation = "broker";
-        # Configure keymap in X11
-        xserver = {
-          xkb = {
-            layout = "au";
-            variant = "";
-          };
-        };
       };
       boot = {
         tmp.cleanOnBoot = true;

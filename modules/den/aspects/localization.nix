@@ -1,6 +1,13 @@
 {
   den.aspects.localization = {
     nixos = {
+      # Configure keymap in X11
+      services.xserver = {
+        xkb = {
+          layout = "au";
+          variant = "";
+        };
+      };
       # Set your time zone.
       time.timeZone = "UTC";
 

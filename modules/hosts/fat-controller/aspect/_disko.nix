@@ -1,13 +1,13 @@
 {
-  disko.devices = {
-    nodev = {
-      "/tmp" = {
-        fsType = "tmpfs";
-        mountOptions = [
-          "size=5G"
-        ];
-      };
-    };
+  devices = {
+    # nodev = {
+    #   "/tmp" = {
+    #     fsType = "tmpfs";
+    #     mountOptions = [
+    #       "size=5G"
+    #     ];
+    #   };
+    # };
     disk = {
       system = {
         device = "/dev/disk/by-id/wwn-0x500a0751e4f3c62b";
@@ -26,7 +26,7 @@
                 type = "filesystem";
                 format = "vfat";
                 mountpoint = "/boot";
-                mountOptions = ["umask=0077"];
+                mountOptions = ["umask=0077 fmask=0077 dmask=0077"];
               };
             };
             primary = {
