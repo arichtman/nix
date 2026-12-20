@@ -122,13 +122,13 @@
               mountpoint = "/var/lib";
             };
           };
-          swap = {
-            size = "10%";
-            content = {
-              type = "swap";
-              discardPolicy = "both";
-            };
-          };
+          # swap = {
+          #   size = "10%";
+          #   content = {
+          #     type = "swap";
+          #     discardPolicy = "both";
+          #   };
+          # };
           zcache = {
             size = "10%";
             content = {
