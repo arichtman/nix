@@ -13,6 +13,26 @@
       den.aspects.controller
     ];
     nixos = {
+      pkgs,
+      config,
+      ...
+    }: let
+      # Ref: https://wiki.nixos.org/wiki/ZFS
+      zfsCompatibleKernelPackages =
+        lib.filterAttrs (
+          name: kernelPackages:
+            (builtins.match "linux_[0-9]+_[0-9]+" name)
+            != null
+            && (builtins.tryEval kernelPackages).success
+            && (!kernelPackages.${config.boot.zfs.package.kernelModuleAttribute}.meta.broken)
+        )
+        pkgs.linuxKernel.packages;
+      latestKernelPackage = lib.last (
+        lib.sort (a: b: (lib.versionOlder a.kernel.version b.kernel.version)) (
+          builtins.attrValues zfsCompatibleKernelPackages
+        )
+      );
+    in {
       imports = [inputs.disko.nixosModules.disko];
       disko = import ./_disko.nix;
       # disko.devices = {};
@@ -21,6 +41,8 @@
         supportedFilesystems = ["zfs" "vfat"];
         # TODO: Hope this doesn't clash with physicalNode
         kernelModules = ["kvm-amd"];
+        kernelPackages = latestKernelPackage;
+        # kernelPackages = pkgs.linuxPackages_latest;
         initrd = {
           supportedFilesystems = ["zfs" "vfat"];
           # TODO: fold into physical node aspect?
