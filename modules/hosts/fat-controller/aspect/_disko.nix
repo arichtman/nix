@@ -26,7 +26,6 @@
                 type = "filesystem";
                 format = "vfat";
                 mountpoint = "/boot";
-                mountOptions = ["umask=0077 fmask=0077 dmask=0077"];
               };
             };
             primary = {
@@ -122,13 +121,6 @@
               mountpoint = "/var/lib";
             };
           };
-          # swap = {
-          #   size = "10%";
-          #   content = {
-          #     type = "swap";
-          #     discardPolicy = "both";
-          #   };
-          # };
           zcache = {
             size = "10%";
             content = {
