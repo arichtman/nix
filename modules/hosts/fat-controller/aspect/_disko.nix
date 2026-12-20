@@ -122,14 +122,7 @@
             };
           };
           zcache = {
-            size = "10%";
-            content = {
-              type = "filesystem";
-              format = "zfs";
-            };
-          };
-          zlog = {
-            size = "5%";
+            size = "20%";
             content = {
               type = "filesystem";
               format = "zfs";
