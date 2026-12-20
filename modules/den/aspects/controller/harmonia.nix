@@ -12,6 +12,8 @@
         harmonia = {
           cache = {
             enable = true;
+            # nix-store --generate-binary-cache-key fat-controller.systems.richtman.au /var/lib/harmonia/cache-private-key.pem /var/lib/harmonia/cache-public-key.pem
+            # Will need to update the Nix public key in binCacheConsumers `substituters`
             signKeyPaths = [privateKeyFile];
           };
           daemon = {
@@ -42,7 +44,7 @@
         };
       };
       networking.firewall.extraInputRules = lib.concatStringsSep "\n" [
-        "ip6 saddr { ${host.net.ip6.prefixCIDR} } tcp dport 5000 accept comment \"Allow HTTP for Harmonia\""
+        "ip6 saddr { ${host.net.ip6.ulaCIDR}, ${host.net.ip6.prefixCIDR} } tcp dport 5000 accept comment \"Allow HTTP for Harmonia\""
       ];
     };
   };

@@ -6,7 +6,11 @@
       host,
       ...
     }: {
-      services = {
+      services = let
+        discordWebhookUrlFile = "/var/lib/alertmanager/discord-webhook-url";
+        discordPagingWebhookUrlFile = "/var/lib/alertmanager/discord-paging-webhook-url";
+        healthchecksWebhookUrlFile = "/var/lib/alertmanager/healthchecks-io-webhook-url";
+      in {
         prometheus = {
           enable = true;
           exporters.blackbox = {
@@ -179,7 +183,7 @@
                   name = "discord";
                   discord_configs = [
                     {
-                      webhook_url_file = "/var/lib/alertmanager/discord-webhook-url";
+                      webhook_url_file = discordWebhookUrlFile;
                     }
                   ];
                 }
@@ -187,7 +191,7 @@
                   name = "discord-paging";
                   discord_configs = [
                     {
-                      webhook_url_file = "/var/lib/alertmanager/discord-paging-webhook-url";
+                      webhook_url_file = discordPagingWebhookUrlFile;
                     }
                   ];
                 }
@@ -196,7 +200,7 @@
                   webhook_configs = [
                     {
                       send_resolved = false;
-                      url_file = "/var/lib/alertmanager/healthchecks-io-webhook-url";
+                      url_file = healthchecksWebhookUrlFile;
                     }
                   ];
                 }
@@ -266,6 +270,26 @@
             isDefault = true;
           }
         ];
+        restic.backups.alertmanager = {
+          initialize = true;
+          user = "alertmanager";
+          paths = [
+            discordWebhookUrlFile
+            discordPagingWebhookUrlFile
+            healthchecksWebhookUrlFile
+          ];
+          environmentFile = "/var/lib/restic/s3-servers-australia";
+          extraBackupArgs = [
+            "--tag alertmanager"
+            "--tag subsoil"
+          ];
+          timerConfig = {
+            OnCalendar = "15:00";
+            Persistent = true;
+            RandomizedDelaySec = "15m";
+          };
+          repository = "s3:https://s3.si.servercontrol.com.au/backups";
+        };
       };
     };
   };

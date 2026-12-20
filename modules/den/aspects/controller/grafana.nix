@@ -95,6 +95,7 @@
             };
           };
         };
+        # TODO: Add restic db backup, maybe secret too
         grafana = {
           enable = true;
           settings = {
