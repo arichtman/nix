@@ -80,7 +80,9 @@
       systemd.services.prometheus-node-exporter.serviceConfig = {
         ProtectHome = lib.mkForce "read-only";
       };
-      services = {
+      services = let
+        secretPath = "/var/lib/grafana/secrets/secret_key";
+      in {
         caddy = {
           enable = true;
           virtualHosts = {
@@ -101,7 +103,8 @@
               root_url = "https://grafana.${host.net.serviceDomain}/";
             };
             security = {
-              secret_key = "$__file{/var/lib/grafana/secrets/secret_key}";
+              secret_key = "$__file{${secretPath}}";
+              # openssl rand -hex 32 > secret_key
             };
           };
           provision = {
@@ -131,6 +134,25 @@
         prometheus.scrapeConfigs = [
           (host.mkLocalScrapeConfig "grafana" config.services.grafana.settings.server.http_port)
         ];
+        restic.backups.grafana = {
+          initialize = true;
+          user = "grafana";
+          paths = [
+            secretPath
+            config.services.grafana.settings.database.path
+          ];
+          environmentFile = "/var/lib/restic/s3-servers-australia";
+          extraBackupArgs = [
+            "--tag grafana"
+            "--tag subsoil"
+          ];
+          timerConfig = {
+            OnCalendar = "15:00";
+            Persistent = true;
+            RandomizedDelaySec = "15m";
+          };
+          repository = "s3:https://s3.si.servercontrol.com.au/backups";
+        };
       };
     };
   };
