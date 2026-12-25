@@ -270,26 +270,27 @@
             isDefault = true;
           }
         ];
-        restic.backups.alertmanager = {
-          initialize = true;
-          user = "alertmanager";
-          paths = [
-            discordWebhookUrlFile
-            discordPagingWebhookUrlFile
-            healthchecksWebhookUrlFile
-          ];
-          environmentFile = "/var/lib/restic/s3-servers-australia";
-          extraBackupArgs = [
-            "--tag alertmanager"
-            "--tag subsoil"
-          ];
-          timerConfig = {
-            OnCalendar = "15:00";
-            Persistent = true;
-            RandomizedDelaySec = "15m";
-          };
-          repository = "s3:https://s3.si.servercontrol.com.au/backups";
-        };
+        # TODO: Fix. Looks like Restic hasn't permissions to the files, DynamicUser problem?
+        # restic.backups.alertmanager = {
+        #   initialize = true;
+        #   user = "alertmanager";
+        #   paths = [
+        #     discordWebhookUrlFile
+        #     discordPagingWebhookUrlFile
+        #     healthchecksWebhookUrlFile
+        #   ];
+        #   environmentFile = "/var/lib/restic/s3-servers-australia";
+        #   extraBackupArgs = [
+        #     "--tag alertmanager"
+        #     "--tag subsoil"
+        #   ];
+        #   timerConfig = {
+        #     OnCalendar = "15:00";
+        #     Persistent = true;
+        #     RandomizedDelaySec = "15m";
+        #   };
+        #   repository = "s3:https://s3.si.servercontrol.com.au/backups";
+        # };
       };
     };
   };
