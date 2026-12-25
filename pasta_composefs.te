@@ -1,0 +1,9 @@
+module pasta_composefs 1.0;
+
+require {
+  type tmpfs_t;
+  type pasta_t;
+  class dir { mounton };
+}
+
+allow pasta_t tmpfs_t:dir mounton;

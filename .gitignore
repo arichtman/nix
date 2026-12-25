@@ -27,3 +27,7 @@ result*
 
 # background temp file
 nohup.out
+
+# SeLinux compile chain files
+*.mod
+*.pp

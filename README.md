@@ -895,6 +895,21 @@ some _very_ wip notes about the desktop.
   Then `sudo rpm-ostree initramfs-etc --reboot --track=/etc/ostree/prepare-root.conf`.
   [Reference](https://github.com/coreos/rpm-ostree/issues/337#issuecomment-2856321727)
   [Reference](https://github.com/DeterminateSystems/nix-installer/issues/1445#issuecomment-4364987355)
+- Fix Podman/Pasta networking.
+  `policy.pp`:
+
+  ```
+  allow pasta_t tmpfs_t:dir mounton;
+  ```
+
+  ```
+  checkmodule -M -m -o pasta.mod pasta.te
+  semodule_package -o pasta.pp -m pasta.mod
+  sudo semodule -i pasta.pp
+  ```
+
+  [Reference](https://github.com/fedora-silverblue/issue-tracker/issues/677).
+  TODO: remove when [this issue](https://github.com/bootc-dev/bootc/issues/2417) is resolved.
 - Fix remount service since using composefs.
   This fixes Nix seemingly forgetting all the store paths constantly.
   `/etc/systemd/system.conf.d/overlayfs.conf`:
@@ -947,7 +962,8 @@ some _very_ wip notes about the desktop.
 
 TODO:
 
-- Fix Steam on "media" machine [GitHub issue comment](https://github.com/ValveSoftware/steam-for-linux/issues/11488#issuecomment-4598246467)
+- ~~Fix Steam on "media" machine [GitHub issue comment](https://github.com/ValveSoftware/steam-for-linux/issues/11488#issuecomment-4598246467).~~
+  Magically working, also relaunching with big picture mode seemed fine, so just adjusting the launch configuration might have worked.
 
 #### Bluefin Thinkpad Setup
 
