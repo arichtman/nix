@@ -47,6 +47,7 @@
         };
         restic.backups.forgejo = let
           backupPath = "/var/lib/forgejo/dump";
+          backupFilePath = "${backupPath}.tar.gz";
         in {
           initialize = true;
           user = "forgejo";
@@ -56,12 +57,12 @@
             (lib.cli.toCommandLineShellGNU {} {
               config = "${config.services.forgejo.customDir}/conf/app.ini";
               type = "tar.gz";
-              file = "${backupPath}/backup.tar.gz";
+              file = backupPath;
             })
           ];
-          backupCleanupCommand = "rm -fr ${backupPath}";
+          backupCleanupCommand = "rm -fr ${backupFilePath}";
           paths = [
-            backupPath
+            backupFilePath
             config.services.forgejo.database.path
           ];
           environmentFile = "/var/lib/restic/s3-servers-australia";
