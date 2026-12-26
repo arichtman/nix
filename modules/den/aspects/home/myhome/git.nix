@@ -16,6 +16,7 @@
       lib,
       ...
     }: {
+      home.packages = [pkgs.git-credential-oauth];
       home.file = {
         ".config/git/codeberg".text = ''
           [user]
@@ -28,6 +29,14 @@
         ".config/git/github".text = ''
           [user]
             email = "10679234+arichtman@users.noreply.github.com"
+        '';
+        ".config/git/self-hosted-forgejo".text = ''
+          [http]
+            sslCert = "~/.config/git/client-cert.pem"
+            sslKey = "~/.config/git/client-cert-key.pem"
+          [credential]
+            helper = "store"
+            helper = "oauth"
         '';
       };
       programs = {
@@ -105,6 +114,9 @@
               };
               "hasconfig:remote.*.url:https://github.com/arichtman/**" = {
                 path = "~/.config/git/github";
+              };
+              "hasconfig:remote.*.url:https://forgejo.services.richtman.au/**" = {
+                path = "~/.config/git/self-hosted-forgejo";
               };
             };
             user = {

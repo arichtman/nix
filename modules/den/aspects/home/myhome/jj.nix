@@ -36,9 +36,6 @@
           backend = "ssh";
           key = "~/.ssh/id_ed25519.pub";
         };
-        revsets = {
-          git-sign-on-push = true;
-        };
         "--scope" = [
           {
             "--when" = {
