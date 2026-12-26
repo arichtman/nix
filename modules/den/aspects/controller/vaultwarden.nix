@@ -22,7 +22,13 @@
           };
         };
         # Ref: https://blog.ppb1701.com/self-hosting-vaultwarden-taking-back-password-management-part-8-of-building-a-resilient-home-serve
-        services = {
+        services = let
+          # Note: we don't use /tmp here cause on restore it's more intuitive to have it in the correct directory
+          vwPath = "/var/lib/vaultwarden";
+          dbBackupPath = "${vwPath}/db.sqlite3.backup";
+          ssoSecretFile = "${secretsDir}/oidc_client_secret";
+          adminTokenFile = "${secretsDir}/admin_token_hash";
+        in {
           vaultwarden = {
             enable = true;
             domain = address;
@@ -32,9 +38,9 @@
               SSO_ONLY = true;
               SSO_AUTHORITY = "${config.services.kanidm.server.settings.origin}/oauth2/openid/vaultwarden";
               SSO_CLIENT_ID = "vaultwarden";
-              SSO_CLIENT_SECRET_FILE = "${secretsDir}/oidc_client_secret";
+              SSO_CLIENT_SECRET_FILE = ssoSecretFile;
               # Run `vaultwarden hash`
-              ADMIN_TOKEN_FILE = "${secretsDir}/admin_token_hash";
+              ADMIN_TOKEN_FILE = adminTokenFile;
               DNS_PREFER_IPV6 = true;
               ROCKET_ADDRESS = "::";
             };
@@ -57,22 +63,22 @@
               # Ref: https://github.com/prometheus/blackbox_exporter#prometheus-configuration
             }
           ];
-          restic.backups.vaultwarden = let
-            vwPath = "/var/lib/vaultwarden";
-            backupPath = "${vwPath}/db.sqlite3.backup";
-          in {
+          restic.backups.vaultwarden = {
             initialize = true;
             user = "vaultwarden";
             # No stdout backup AFAICT, /proc/$$/fd/1 doesn't work either
-            backupPrepareCommand = ''${lib.getExe pkgs.sqlite} ${vwPath}/db.sqlite3 ".backup ${backupPath}" '';
-            backupCleanupCommand = "rm -fr ${backupPath}";
+            # Note: don't use `vaultwarden backup` cause it insists on inserting datetime into file name
+            backupPrepareCommand = ''${lib.getExe pkgs.sqlite} ${vwPath}/db.sqlite3 ".backup ${dbBackupPath}" '';
+            backupCleanupCommand = "rm -fr ${dbBackupPath}";
             # Ref: https://github.com/dani-garcia/vaultwarden/wiki/Backing-up-your-vault
             paths = [
-              backupPath
+              dbBackupPath
               "${vwPath}/attachments"
               "${vwPath}/sends"
               "${vwPath}/config.json"
               "${vwPath}/rsa_key.pem"
+              adminTokenFile
+              ssoSecretFile
             ];
             environmentFile = "/var/lib/restic/s3-servers-australia";
             extraBackupArgs = [
