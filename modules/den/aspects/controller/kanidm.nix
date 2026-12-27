@@ -10,7 +10,10 @@
       # Going to be string-interpolated anyways so no benefit for int
       kanidmPort = "8443";
     in rec {
-      services = {
+      services = let
+        tlsCertChainFilePath = "/var/lib/kanidm/cert.pem";
+        tlsKeyFilePath = "/var/lib/kanidm/key.pem";
+      in {
         kanidm = rec {
           # enablePam = true;
           unix.settings.kanidm = {
@@ -30,8 +33,8 @@
             # Export spans to Tempo
             # TODO: Figure out why it's not logging or CLI working locally with this on
             # otel_grpc_endpoint = "http://localhost:4317";
-            tls_chain = "/var/lib/kanidm/cert.pem";
-            tls_key = "/var/lib/kanidm/key.pem";
+            tls_chain = tlsCertChainFilePath;
+            tls_key = tlsKeyFilePath;
           };
 
           client.settings = {
@@ -79,8 +82,11 @@
           paths = [
             backupFile
             # DB file backup isn't strictly necessary but this is a pretty critical service and it's small
-            # If the db file restore works no need to import the JSON
+            # If the db file restore works no need to import the JSON (using kanidmd cli)
             config.services.kanidm.server.settings.db_path
+            # Note: could really just generate a fresh one but this is easier on restore
+            tlsCertChainFilePath
+            tlsKeyFilePath
           ];
           environmentFile = "/var/lib/restic/s3-servers-australia";
           extraBackupArgs = [
