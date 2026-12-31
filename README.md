@@ -66,6 +66,7 @@ Features:
 Todo:
 
 - Convert nodes to use ssh certificates for client authentication and server certificates instead of TOFU
+- Switch to PQC [practicals](https://hashman.ca/nsa-advisory/).
 - Swap my user to a lower privilege one on Proxmox and OPNsense
 - See about more modern watchdog options - apparently this one is ancient 32 bit PCI
 - Debug watchdog not stopping on control node reboot.
@@ -87,23 +88,19 @@ Features:
 - Nix binary cache
 - Forgejo Git forge
 - Kanidm identity management/provider
-- Step-CA certificate authority
 - Personal website hosting with automated updates
 - OIDC SSO
   - Grafana
-  - Step-CA
   - Kubernetes
   - Forgejo
-- Offsite backups of:
-  - Etcd
-  - Forgejo
-  - Kanidm
+- Offsite backups of critical services
 
 Todo:
 
 - Harden all NixOS service configs [blog](https://lantian.pub/en/article/modify-computer/hardening-nixos-after-i-got-hacked.lantian/)
   [hardening file](https://github.com/xddxdd/nixos-config/blob/45fb72dfd817a5ced117f1a7f064a60949ccf257/nixos/minimal-modules/harden.nix)
   [enforcement](https://github.com/xddxdd/nixos-config/blob/45fb72dfd817a5ced117f1a7f064a60949ccf257/nixos/minimal-policies/ensure-service-harden.nix)
+- NixOS live reboots with kexec [blog](https://www.bevuta.com/en/blog/passphraseless-reboots-using-kexec/)
 - Advanced monitoring (Mimir, Tempo, Loki, Trickster, Victoria Metrics, etc)
 - Add rules for k8s apiserver, maybe [mixins](https://github.com/kubernetes-monitoring/kubernetes-mixin/)
 - Configure what can be for Otel
