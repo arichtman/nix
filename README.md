@@ -18,7 +18,7 @@ Features:
 
 - ACME certificates for TLS on services
 - Reverse proxy with mTLS protection to foundational services
-- Private CA TLS certificates for direct service access (k8s, OPNsense, Proxmox, access point)
+- Private CA TLS certificates for direct service access (k8s, OPNsense, access point)
 - Wireguard VPN remote access
 - Unencrypted client DNS trapped, filtered, and upgraded to DoT
 - Malicious traffic dropped with dynamic list updates
@@ -36,7 +36,6 @@ Todo:
 - Host authoritative DNS server, ~~maybe Hickory~~ probably BIND.
   See [ns-global](https://ns-global.zone/) for some resiliency.
 - Review `net.inet.tcp.tso` for VM safety/perf
-- Add dNAT port forwarding for Proxmox managment GUI from 443 to 8006
 - Tune Wireguard
 - Add IPsec
 - Add OpenVPN
@@ -67,7 +66,7 @@ Todo:
 
 - Convert nodes to use ssh certificates for client authentication and server certificates instead of TOFU
 - Switch to PQC [practicals](https://hashman.ca/nsa-advisory/).
-- Swap my user to a lower privilege one on Proxmox and OPNsense
+- Swap my user to a lower privilege one on OPNsense
 - See about more modern watchdog options - apparently this one is ancient 32 bit PCI
 - Debug watchdog not stopping on control node reboot.
 - Either fix hardware watchdog Topton N100 or add a physical something
@@ -114,7 +113,6 @@ Todo:
   Done:
   - Grafana
     To-do:
-  - Proxmox (may be limited to authentication)
   - OPNsense (LDAP only)
     Not possible:
   - Garage
@@ -283,67 +281,7 @@ Pre-requisites:
 1. Move the machine to it's final home.
 1. Remotely retrieve the hardware configuration and commit it to the flake repo.
 
-#### Well-known IPv6 Addressing
-
-Setting this MAC will result in a tasteful link-local IP, `fe80::b00b:1eff:fee1:900d`.
-
-`/etc/network/interfaces`:
-
-```text
-iface vmbr0 inet static
-        hwaddress ether b2:0b:1e:e1:90:0d
-```
-
-And we'll give it a static address on the ULA also.
-We'll see about using SLAAC later - see `./hack/proxmox-v6.md`.
-
-```text
-iface vmbr0 inet6 static
-        address fd8c:3969:1494::11/64
-        accept_ra 1
-        privext 2
-```
-
-#### Re-IDing a Proxmox VM
-
-I used this to shift OPNsense to 999 and any templates to >=1000.
-
-1. Stop VM
-1. Get storage group name `lvs -a`
-1. Rename disk `lvrename prod vm-100-disk-0 vm-999-disk-0`
-1. Enter `/etc/pve/nodes/proxmox/qemu-server`
-1. Edit conf file to use renamed disk.
-1. Move conf file to new id
-
-- [Proxmox vmid change knowledge base article](https://bobcares.com/blog/change-vmid-proxmox/)
-
-#### Virtual node disk resize
-
-```bash
-nix-shell -p cloud-utils
-growpart /dev/sda 1
-resize2fs /dev/sda1
-```
-
 #### Opnsense
-
-##### VM Setup
-
-1. Download iso and unpack
-1. Move iso to `/var/lib/vz/template/iso`
-1. Create VM with adjustments:
-   I'm trying 2 cores now, utilization was low but we had spikes which I suspect were system stuff
-   - Start at boot
-   - SSD emulation, 48GiB
-   - 1 socket+ 2 cores, NUMA enabled
-   - 2048 MiB RAM
-1. Use proxmox under datacenter to configure a backup schedule.
-   The following should keep a rolling 4-weekly history.
-   - Sunday 0100
-   - Notify only on fail
-   - Keep weekly 4
-1. Boot machine and follow installer
-1. Add PCIe ethernet controllers
 
 ##### Base OS Setup
 
@@ -365,10 +303,6 @@ resize2fs /dev/sda1
    - once weekly after the backup is taken (this ensures we can restore)
 1. Enable SSH port forwarding in case LAN is link-local only since Firefox, Chrome etc refuse to browse link-local v6 addresses.
    - `/usr/local/etc/ssh/sshd_config.d/99-forwarding`: `AllowTcpForwarding yes`
-1. Routing > STATIC
-   - Enable
-   - Add route for Proxmox link-local, else it tries to out via WAN.
-     Network: `fe80::b00b:1eff:fee1:900d/128`, gateway empty, interface LAN.
 
 ##### Tuning
 
@@ -618,41 +552,6 @@ We're doing pretty well on space too but I'm less short on that.
 References:
 
 - [Reddit performance comment](https://www.reddit.com/r/OPNsenseFirewall/comments/guo2iz/comment/fskpk76)
-
-#### Disaster Recovery / Restoring from Backup
-
-1. Access Proxmox [directly](https://proxmox.internal:8006)
-1. Visit Backup storage and confirm thre is an intact and appropriate snapshot image to restore.
-1. Disable VM protection and delete it.
-1. Select backup image and restore to VM ID `999`.
-   Enable start on boot and disable unique feature.
-
-### Virtualized NixOS Node Bootstrap
-
-1. Use GUI installer to deploy, the CLI one's a pain, 12GiB storage minimum, 4 cores/8GiB ram (min 4+ GiB).
-   We'll scale it down later, it bombs completely without plenty of RAM.
-1. Thing's a pain to bootstrap and the web console is limited
-   Sudo edit `/etc/nixos/configuration.nix`
-   - Enable the openssh service
-   - `security.sudo.wheelNeedsPassword = false`
-   - Disable OSprober by removing the line
-   - Set disk source to `/dev/sda`
-   - I'm not sure those last 2 make much of a difference once the machine is under flake control
-1. Rebuild
-1. Bounce the machine so it releases using the new hostname
-1. Then pull down some keys to get in, it should have already DHCP'd over the bridge network.
-   `mkdir ~~/.ssh && curl https://github.com/arichtman.keys -o ~/.ssh/authorized_keys && chmod 600 ~~/.ssh/authorized_keys`
-1. Upgrade the system
-   `sudo nixos-rebuild switch --upgrade --upgrade-all`
-1. Reboot to test
-1. Clear history
-   `sudo nix-rebuild list-generations`
-   `sudo rm /nix/var/nix/profiles/system-#-profile`
-   `sudo nix-collect-garbage --delete-old`
-1. Adjust hardware down to 1/2GiB.
-1. Make template
-
-- [Nixos VM tutorial](https://mattwidmann.net/notes/running-nixos-in-a-vm/)
 
 ### Subsoil
 

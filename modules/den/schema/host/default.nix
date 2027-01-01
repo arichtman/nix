@@ -61,7 +61,7 @@
         remoteCIDR = "10.128.1.0/24";
       };
       ip6 = rec {
-        routerEUI64 = "aab8:e0ff:fe00:91ef";
+        routerEUI64 = "aab8:e0ff:fe00:91ee";
         routerGlobalUnicastAddress = "${prefix}:0:${routerEUI64}";
         # TODO: Use
         ulaPrefix = "fd2f:f92f:f268";
