@@ -31,25 +31,25 @@ ipam:
 # BGP sends the routes up for N-S, but for E-W we still need routes for cluster traffic.
 #   and since we're not peering *between* the nodes - this setting.
 autoDirectNodeRoutes: true
-directRoutingSkipUnreachable: true # Cannot have this without autoDirectNodeRoutes
+# directRoutingSkipUnreachable: true # Cannot have this without autoDirectNodeRoutes
 
 # Enable BGP to advertise our ranges and VIPs
 bgpControlPlane:
   enabled: true
 
 # Enable gateway API
-gatewayAPI:
-  enabled: true
+# gatewayAPI:
+#   enabled: true
 
 # TODO: Remove?
-ciliumEndpointSlice:
-  enabled: true
+# ciliumEndpointSlice:
+#   enabled: true
 
 # Testing if this fixes ClusterIP
 # Ref: https://github.com/cilium/cilium/issues/34543#issuecomment-2314871781
 # TODO: Remove?
-endpointRoutes:
-  enabled: true
+# endpointRoutes:
+#   enabled: true
 
 # No idea why this is already mounted somewhere but this fixes... *something*
 # ...in-cluster East-West routing if ClusterIPs are allowed to be accessed from external, at the least
@@ -78,6 +78,8 @@ envoy:
 #   and it uses east-west traffic from there, rather advertise using BGP and get multipath to only live nodes.
 # Ref: https://docs.cilium.io/en/latest/network/l2-announcements/
 # I think this is for outside-of-cluster, local traffic to not have to go via the router.
+# l2announcements:
+#   enabled: true
 # https://docs.cilium.io/en/latest/network/kubernetes/kubeproxy-free/#neighbor-discovery
 # l2NeighDiscovery:
 #   enabled: true
@@ -86,10 +88,11 @@ envoy:
 #   arguably cilium is better tooling to inspect
 bpf:
   # TODO: trial
-  # datapathMode: netkit-l2
+  # datapathMode: netkit[-l2]
+  datapathMode: netkit
   # **Required to allow API server to reach webhooks**
   # TODO: confirm
-  lbExternalClusterIP: true
+  # lbExternalClusterIP: true
   masquerade: true
   # Note: netkit incompatible and in beta but required for gateway API
   # TODO: trial
@@ -105,7 +108,7 @@ operator:
 
 # monitor:
 #   enabled: true
-# hubble:
+hubble:
 #   # Failed to create peer notify client for peers change notification
 #   # Ref: https://github.com/cilium/cilium/issues/20130#issuecomment-1267605959
 #   peerService:
@@ -114,9 +117,9 @@ operator:
 #   # Not all clusters support user-namespaces.
 #   # See: https://kubernetes.io/docs/concepts/workloads/pods/user-namespaces/
 #   hostUsers: true
-#   relay:
-#     enabled: true
-#     rollOutPods: true
+  relay:
+    enabled: true
+    rollOutPods: true
 #     # tls: {}
 #   ui:
 #     enabled: true
@@ -126,8 +129,8 @@ debug:
   enabled: true
 
 # Ensure we have no hangovers when re-rolling the install
-cleanState: true
-cleanBpfState: true
+# cleanState: true
+# cleanBpfState: true
 
 # This makes kubectl logs and execs default nicely
 podAnnotations:

@@ -55,7 +55,7 @@ spec:
           # API server on host networking sends packets to default gateway,
           #   which needs to know how to route something outside LAN to the nodes inside it.
           # TODO: confirm
-          - ClusterIP
+          # - ClusterIP
       # *** REQUIRED OR NOTHING GETS ADVERTISED ***
       selector:
         matchExpressions:

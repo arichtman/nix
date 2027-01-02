@@ -32,13 +32,13 @@ function full_reset () {
     echo "sleeping 3 minutes for restart" ;
     sleep 180 ;
   fi
-  kubectl apply --server-side -f https://github.com/kubernetes-sigs/gateway-api/releases/download/v1.6.1/standard-install.yaml
   label_nodes ;
+  kubectl apply --server-side -f https://github.com/kubernetes-sigs/gateway-api/releases/download/v1.6.1/standard-install.yaml
+  apply_bgp ;
   helm_install ;
   : For some reason envoy breaks first time with this release
   : echo "Sleeping briefly for come-up" ; sleep 30 ; kubectl rollout restart ds/cilium-envoy ;
   cilium status --wait ;
-  apply_bgp ;
 }
 alias cbra='cilium bgp routes available ipv6 unicast'
 alias cbp='cilium bgp peers'
