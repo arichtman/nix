@@ -34,7 +34,7 @@
           # TODO: Wire this all up centrally somewhere
           # Think about the ports though... it's so ugly wiring them when we're using all defaults...
           webExternalUrl = "https://prometheus.${host.net.serviceDomain}/";
-          ruleFiles = [./rules/embedded-exporter.yaml ./rules/node-exporter.yaml ./rules/etcd-contrib.yaml ./rules/k8s.yaml ./rules/pve.yaml];
+          ruleFiles = [./rules/embedded-exporter.yaml ./rules/node-exporter.yaml ./rules/etcd-contrib.yaml ./rules/k8s.yaml];
           alertmanagers = [
             {
               static_configs = [
